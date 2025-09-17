@@ -1,0 +1,132 @@
+body{
+    /*background-color:lightcoral;*/
+}
+
+section.container{
+    border:10px solid black;
+    padding:10px 20px 5px;
+
+    header{
+        display:flex;
+        flex-direction: column;
+        align-items:center;
+        gap:20px;
+
+        .logo{
+            background-color:darkgrey;
+            height:50px;
+            width:50px;
+            border-radius:50px;
+        }
+
+        nav{
+            display:flex;
+            gap:10px;
+
+            a{
+                background-color:lightgrey;
+                color:white;
+                border-radius:5px;
+                padding:10px;
+                text-decoration:none;
+
+                &:hover{
+                    background-color:darkgrey;
+                }
+            }
+        }
+    }
+
+    section.hero{
+        img{
+            width:100%;
+        }
+
+        &.bg-img{
+            background-image:url('seraphine-kda.avif');
+            border:5px solid orange;
+            height:250px;
+            background-size:cover;
+            background-repeat:no-repeat;
+            background-position:center center;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+
+            div.content{
+                color:lightcoral;
+                font-size:40px;
+            }
+        }
+    }
+
+     section.products{
+         display:flex;
+         flex-direction: column;
+         padding:10px;
+         border:2px solid green;
+         div.product{
+             padding:10px;
+             border:2px dotted blue;
+
+
+             /*pseudo-class applied to the 5th div whose class
+             is product */
+             /*&:nth-of-type(5){*/
+             /*    border-width:3px;*/
+             /*    border-style:solid;*/
+             /*}*/
+
+             /*custom class when applied to element that
+             has class "product" */
+             &.highlighted{
+                 border-width:3px;
+                 border-style:solid;
+             }
+
+             img{
+                 width:100%;
+             }
+             .top-line{
+                 display:flex;
+                 justify-content:space-between;
+
+                 h4, p{
+                     margin:0;
+                 }
+
+                 p{
+                     text-transform:uppercase;
+                     font-size:10px;
+                 }
+             }
+         }
+     }
+}
+
+/*Overrides for tablet and up*/
+@media screen and (min-width:580px){
+    section.container{
+
+        section.products{
+            flex-direction:row;
+            flex-wrap:wrap;
+            justify-content:space-around;
+
+            .product{
+                width:45%;
+            }
+        }
+    }
+}
+
+/*Overrides for desktop and up*/
+@media screen and (min-width:1000px){
+    section.container{
+        section.products{
+            .product{
+                width:30%;
+            }
+        }
+    }
+}
